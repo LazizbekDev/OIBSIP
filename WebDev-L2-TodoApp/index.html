@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">TaskFlow</h1>
+      <p class="header__tagline">Organise your day, one task at a time</p>
+    </header>
+
+    <form class="add-form" id="add-form" autocomplete="off">
+      <input
+        type="text"
+        id="task-input"
+        class="add-form__input"
+        placeholder="What needs to be done?"
+        maxlength="120"
+        required
+      >
+      <button type="submit" class="add-form__btn">Add Task</button>
+    </form>
+
+    <div class="lists">
+      <!-- Pending -->
+      <section class="list-panel" aria-labelledby="pending-heading">
+        <div class="list-panel__head">
+          <h2 id="pending-heading">Pending Tasks</h2>
+          <span class="badge" id="pending-count">0 pending</span>
+        </div>
+        <ul class="task-list" id="pending-list"></ul>
+        <p class="empty-state" id="pending-empty">No pending tasks — enjoy the calm.</p>
+      </section>
+
+      <!-- Completed -->
+      <section class="list-panel" aria-labelledby="completed-heading">
+        <div class="list-panel__head">
+          <h2 id="completed-heading">Completed Tasks</h2>
+          <span class="badge badge--done" id="completed-count">0 completed</span>
+        </div>
+        <ul class="task-list" id="completed-list"></ul>
+        <p class="empty-state" id="completed-empty">Nothing completed yet — you've got this.</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

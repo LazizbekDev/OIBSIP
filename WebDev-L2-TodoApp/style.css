@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+:root {
+  --bg-1: #0d1f24;
+  --bg-2: #16333a;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #eef4f5;
+  --text-muted: #8aa3ab;
+  --accent: #2ec4b6;
+  --accent-soft: rgba(46, 196, 182, 0.15);
+  --coral: #ff6b4a;
+  --coral-soft: rgba(255, 107, 74, 0.15);
+  --done: #7ddea0;
+  --radius: 14px;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Source Sans 3', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(46, 196, 182, 0.18), transparent 50%),
+    radial-gradient(ellipse at 90% 10%, rgba(255, 107, 74, 0.12), transparent 45%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  padding: 40px 20px 60px;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.header__title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #fff 30%, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header__tagline {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* Add form */
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 36px;
+  animation: fadeUp 0.5s ease 0.08s both;
+}
+
+.add-form__input {
+  flex: 1;
+  height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.add-form__input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-form__input:focus {
+  border-color: var(--accent);
+  background: rgba(46, 196, 182, 0.08);
+}
+
+.add-form__btn {
+  height: 52px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #0d1f24;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+  white-space: nowrap;
+}
+
+.add-form__btn:hover {
+  filter: brightness(1.08);
+}
+
+.add-form__btn:active {
+  transform: scale(0.96);
+}
+
+/* Lists */
+.lists {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.list-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  animation: fadeUp 0.5s ease 0.16s both;
+}
+
+.list-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.list-panel__head h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge--done {
+  background: rgba(125, 222, 160, 0.15);
+  color: var(--done);
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Task item */
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: background 0.2s, transform 0.2s;
+  animation: slideIn 0.3s ease both;
+}
+
+.task:hover {
+  background: var(--surface-hover);
+}
+
+.task--editing {
+  border-color: var(--accent);
+  background: rgba(46, 196, 182, 0.08);
+}
+
+.task__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task__text {
+  font-size: 16px;
+  font-weight: 500;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.task--done .task__text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task__edit-input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  outline: none;
+}
+
+.task__meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.task__actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.task__btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.task__btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.task__btn:active {
+  transform: scale(0.92);
+}
+
+.task__btn--complete:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.task__btn--undo:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.task__btn--edit:hover {
+  background: rgba(255, 200, 80, 0.15);
+  color: #ffc850;
+}
+
+.task__btn--delete:hover {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.task__btn--save {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Empty state */
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 540px) {
+  body {
+    padding: 24px 14px 40px;
+  }
+
+  .add-form {
+    flex-direction: column;
+  }
+
+  .add-form__btn {
+    width: 100%;
+  }
+
+  .list-panel {
+    padding: 16px;
+  }
+
+  .task {
+    flex-wrap: wrap;
+  }
+
+  .task__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

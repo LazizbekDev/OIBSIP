@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — SecureAuth</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand__mark">SA</span>
+        <h1 class="brand__name">SecureAuth</h1>
+        <p class="brand__tag">Sign in to continue</p>
+      </div>
+
+      <div class="alert" id="alert" role="alert" hidden></div>
+
+      <form id="login-form" class="form" novalidate>
+        <div class="field">
+          <label for="identifier">Username or Email</label>
+          <input type="text" id="identifier" name="identifier" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn--primary">Login</button>
+      </form>
+
+      <p class="switch">
+        Don't have an account?
+        <a href="register.html">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

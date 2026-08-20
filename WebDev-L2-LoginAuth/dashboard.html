@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SecureAuth</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="dash">
+    <header class="dash__header">
+      <div class="brand brand--inline">
+        <span class="brand__mark">SA</span>
+        <span class="brand__name">SecureAuth</span>
+      </div>
+      <button type="button" class="btn btn--ghost" id="logout-btn">Logout</button>
+    </header>
+
+    <main class="dash__main">
+      <section class="welcome">
+        <p class="welcome__eyebrow">Protected area</p>
+        <h1 class="welcome__title">Welcome back, <span id="user-name">User</span></h1>
+        <p class="welcome__text">
+          You are signed in successfully. This dashboard is only accessible
+          after authentication — visiting it without a session redirects to login.
+        </p>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <h2>Account</h2>
+          <p><strong>Username:</strong> <span id="info-username">—</span></p>
+          <p><strong>Email:</strong> <span id="info-email">—</span></p>
+        </article>
+        <article class="info-card">
+          <h2>Session</h2>
+          <p><strong>Signed in:</strong> <span id="info-session">—</span></p>
+          <p><strong>Status:</strong> <span class="status-pill">Active</span></p>
+        </article>
+        <article class="info-card">
+          <h2>Security</h2>
+          <p>Passwords are stored as SHA-256 hashes with a unique salt — never in plain text.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

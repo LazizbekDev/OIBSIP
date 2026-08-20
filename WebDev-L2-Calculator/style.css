@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f1a;
+  font-family: 'Inter', sans-serif;
+}
+
+.calculator {
+  width: 340px;
+  background: #1a1a2e;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Display */
+.display {
+  background: #16162a;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  font-size: 16px;
+  color: #6b6b8d;
+  min-height: 24px;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  transition: color 0.2s;
+}
+
+.result {
+  font-size: 40px;
+  font-weight: 300;
+  color: #e8e8f0;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  transition: font-size 0.2s;
+}
+
+.result.error {
+  color: #ff6b6b;
+  font-size: 24px;
+}
+
+/* Button Grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  height: 64px;
+  border: none;
+  border-radius: 14px;
+  font-size: 20px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  background: #252542;
+  color: #e8e8f0;
+  transition: background 0.15s, transform 0.1s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  background: #2f2f52;
+}
+
+.btn:active {
+  transform: scale(0.94);
+  background: #3a3a62;
+}
+
+.btn--action {
+  background: #2a2a4a;
+  color: #a78bfa;
+}
+
+.btn--action:hover {
+  background: #343460;
+}
+
+.btn--operator {
+  background: #2d1f5e;
+  color: #a78bfa;
+}
+
+.btn--operator:hover {
+  background: #3a2878;
+}
+
+.btn--operator.active {
+  background: #a78bfa;
+  color: #1a1a2e;
+}
+
+.btn--equals {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: #fff;
+  font-size: 24px;
+}
+
+.btn--equals:hover {
+  background: linear-gradient(135deg, #8b5cf6, #b49bfa);
+}
+
+.btn--zero {
+  grid-column: span 2;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .calculator {
+    width: 100%;
+    border-radius: 0;
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .display {
+    flex: 1;
+  }
+  .btn {
+    height: 56px;
+  }
+}
